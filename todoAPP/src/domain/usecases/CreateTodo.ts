@@ -1,0 +1,16 @@
+import { Todo, CreateTodoDTO } from "../entities/Todo";
+import { TodoRepository } from "../repositories/TodoRepository";
+
+export class CreateTodo {
+  constructor(private todoRepository: TodoRepository) {}
+    async execute(data: CreateTodoDTO): Promise<Todo> { 
+        // 🟢 Aquí podríamos agregar validaciones de negocio
+        if (!data.title.trim()) {
+            throw new Error("El título no puede estar vacío.");
+        }
+        if (data.title.length > 200) {  
+            throw new Error("El título es demasiado largo");
+        }
+        return await this.todoRepository.create(data);
+    }
+}
